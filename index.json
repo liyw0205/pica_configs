@@ -76,5 +76,17 @@
         "fileName": "rourou.js",
         "key": "rourou",
         "version": "1.0.0"
+    },
+    {
+        "name": "W漫画",
+        "fileName": "wmanhua.js",
+        "key": "wmanhua",
+        "version": "1.0.0"
+    },
+    {
+        "name": "阿吧漫画",
+        "fileName": "abamh.js",
+        "key": "abamh",
+        "version": "1.0.0"
     }
 ]

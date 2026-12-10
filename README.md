@@ -22,7 +22,17 @@ Pica Comic 的配置文件仓库
 | 开心看漫画 | 1.0.0 | [kxmanhua.js](https://raw.githubusercontent.com/liyw0205/pica_configs/master/kxmanhua.js) |
 | 大人漫画 | 1.0.0 | [drmh.js](https://raw.githubusercontent.com/liyw0205/pica_configs/master/drmh.js) |
 | 肉肉漫画 | 1.0.0 | [rourou.js](https://raw.githubusercontent.com/liyw0205/pica_configs/master/rourou.js) |
+| W漫画 | 1.0.0 | [wmanhua.js](https://raw.githubusercontent.com/liyw0205/pica_configs/master/wmanhua.js) |
+| 阿吧漫画 | 1.0.0 | [abamh.js](https://raw.githubusercontent.com/liyw0205/pica_configs/master/abamh.js) |
 | Komiic | 1.0.5 | [komiic.js](https://raw.githubusercontent.com/liyw0205/pica_configs/master/komiic.js) |
+
+## 2026-12-11 迁移源批量更新
+
+- 新增W漫画、阿吧漫画1.0.0，推荐列表增至15项；支持首页、搜索、完整目录与公开阅读，不改变已安装源的收藏、历史或下载。
+- W漫画用官方POST目录接口补全HTML仅显示的最新12章，以章节ID保留同名章节。阅读只提取已验证的图片路径与页数字面量，并同目录核对，不执行网站脚本，不采集加载占位图或追随下一章。
+- 阿吧漫画使用已实测的当前域名及网页R2封面地址；固定校验封面桥接与正文桥接的内层域名。正文沿同章分页读取，核对canonical、作品、章节、前后页，任一中间页失败都不返回半章。
+- 阿吧当前搜索无分页，`page=2`仍返回第一页，因此只展示站点实际返回的单页结果，不制造重复页或推算未提供的总结果数。其静态目录与正文没有独立总数字段，不能检测服务器自己遗漏的节点。
+- 永远漫画的正常图片API已验证，31张图片分七批返回，但正文CDN持续返回WAF 403；仅接口成功不足以推荐，继续暂缓，不绕过限制。漫小肆图片超时及其他入口超时/重置/拒绝仍待复验，不认定永久停站。
 
 ## 2026-12-11 批量源更新
 
@@ -30,7 +40,7 @@ Pica Comic 的配置文件仓库
 - 修正旧书源的路径及选择器：开心看目录倒序转正序，大人漫画使用真实的20字母章节ID并保留完整标题，肉肉漫画保留原始图片顺序及站点重复的画面引用。
 - 阅读核对作品、章节和页面标题，限定站点链接与已验证的图片CDN，不执行站点脚本，不追随下一章。三站静态图片列表没有独立的总图数字段，完整响应及全部容器节点已验证，但不能凭空检测站点自己漏发的尾图。
 - 漫小肆候选 `manxiaosi.js` 已实现并有宿主测试，但封面与首图持续超时，暂不加入推荐列表。后续以完整图片复验为前提，不把首页200当作通过。
-- 永远阅读仍需核对正常图片API；快快连接拒绝，其他候选的超时、重置或占位图暂缓，不认定为永久停站，不改代理或猜测新域名。
+- 永远正常图片API的后续结果见上节；快快连接拒绝，其他候选的超时、重置或占位图暂缓，不认定为永久停站，不改代理或猜测新域名。
 
 ## 2026-12-10 源更新
 
@@ -51,4 +61,4 @@ Pica Comic 的配置文件仓库
 
 ## 验证
 
-`node test/manifest.mjs` 检查推荐列表、源身份、版本、更新地址及全部脚本语法，`node test/kuaikan.mjs` 验证快看受限解析器、权限和CDN校验。应用仓库的 `test/remote_source_fixture_test.dart`、`test/new_manga_sources_test.dart`、`test/kuaikan_source_test.dart` 与 `test/batch_dom_sources_test.dart` 使用真实 QuickJS 宿主验证同步夹具、异常路径、封面与正文缓存和离线解码；在线可用性须另行验证，不能用静态测试替代。
+`node test/manifest.mjs` 检查推荐列表、源身份、版本、更新地址及全部脚本语法，`node test/kuaikan.mjs` 验证快看受限解析器、权限和CDN校验。应用仓库的 `test/remote_source_fixture_test.dart`、`test/new_manga_sources_test.dart`、`test/kuaikan_source_test.dart`、`test/batch_dom_sources_test.dart` 与 `test/batch_migrated_sources_test.dart` 使用真实 QuickJS 宿主验证同步夹具、异常路径、封面与正文缓存和离线解码；在线可用性须另行验证，不能用静态测试替代。
