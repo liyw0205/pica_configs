@@ -30,9 +30,13 @@ assert(!keys.has("manxiaosi"), "Unstable image candidate must not be recommended
 for (const file of ["copy_manga.js", "kaobei.js"]) {
     assert(!existsSync(new URL(file, root)), "Removed source must not be published: " + file)
 }
+for (const key of ["zaimanhua", "xinmanhua", "biqumh", "kuaikan", "mkzhan", "dongman"]) {
+    assert(!keys.has(key), "Removed source must not be recommended: " + key)
+    assert(!existsSync(new URL(key + ".js", root)), "Removed source must not be published: " + key)
+}
 assert(!keys.has("yydsmh"), "WAF-blocked image candidate must not be recommended")
-for (const key of ["baozi", "Komiic", "zaimanhua", "mkzhan", "dongman", "xinmanhua", "tuku", "biqumh", "antbyw", "kuaikan", "kxmanhua", "drmh", "rourou", "wmanhua", "abamh"]) {
+for (const key of ["baozi", "Komiic", "tuku", "antbyw", "kxmanhua", "drmh", "rourou", "wmanhua", "abamh"]) {
     assert(keys.has(key), "Missing recommended source: " + key)
 }
-assert.equal(keys.size, 15)
-console.log("15 recommended sources: metadata, unique identities and JS syntax OK")
+assert.equal(keys.size, 9)
+console.log("9 recommended sources: metadata, unique identities, removed sources and JS syntax OK")

@@ -11,20 +11,20 @@ Pica Comic 的配置文件仓库
 | 漫画源 | 版本 | 脚本 |
 | --- | --- | --- |
 | 包子漫画 | 1.0.2 | [baozi.js](https://raw.githubusercontent.com/liyw0205/pica_configs/master/baozi.js) |
-| 再漫画 | 1.0.0 | [zaimanhua.js](https://raw.githubusercontent.com/liyw0205/pica_configs/master/zaimanhua.js) |
-| 漫客栈 | 1.0.0 | [mkzhan.js](https://raw.githubusercontent.com/liyw0205/pica_configs/master/mkzhan.js) |
-| 咚漫 | 1.0.0 | [dongman.js](https://raw.githubusercontent.com/liyw0205/pica_configs/master/dongman.js) |
-| 新人漫画 | 1.0.0 | [xinmanhua.js](https://raw.githubusercontent.com/liyw0205/pica_configs/master/xinmanhua.js) |
 | 图库漫画 | 1.0.0 | [tuku.js](https://raw.githubusercontent.com/liyw0205/pica_configs/master/tuku.js) |
-| 笔趣漫画 | 1.0.0 | [biqumh.js](https://raw.githubusercontent.com/liyw0205/pica_configs/master/biqumh.js) |
 | 漫画搬运 | 1.0.0 | [antbyw.js](https://raw.githubusercontent.com/liyw0205/pica_configs/master/antbyw.js) |
-| 快看漫画 | 1.0.0 | [kuaikan.js](https://raw.githubusercontent.com/liyw0205/pica_configs/master/kuaikan.js) |
 | 开心看漫画 | 1.0.0 | [kxmanhua.js](https://raw.githubusercontent.com/liyw0205/pica_configs/master/kxmanhua.js) |
 | 大人漫画 | 1.0.0 | [drmh.js](https://raw.githubusercontent.com/liyw0205/pica_configs/master/drmh.js) |
 | 肉肉漫画 | 1.0.0 | [rourou.js](https://raw.githubusercontent.com/liyw0205/pica_configs/master/rourou.js) |
 | W漫画 | 1.0.0 | [wmanhua.js](https://raw.githubusercontent.com/liyw0205/pica_configs/master/wmanhua.js) |
 | 阿吧漫画 | 1.0.0 | [abamh.js](https://raw.githubusercontent.com/liyw0205/pica_configs/master/abamh.js) |
 | Komiic | 1.0.5 | [komiic.js](https://raw.githubusercontent.com/liyw0205/pica_configs/master/komiic.js) |
+
+## 2026-12-11 移除六个源
+
+按用户要求移除再漫画、新人漫画、笔趣漫画、快看漫画、漫客栈、咚漫，推荐列表由15项减至9项。六个脚本同时删除，不再提供安装或更新；这不是站点失效结论，也不自动删除已安装源及其收藏、历史、下载。
+
+下方更新记录为历史，涉及六个已移除源的内容不再代表当前支持列表。
 
 ## 2026-12-11 迁移源批量更新
 
@@ -61,4 +61,4 @@ Pica Comic 的配置文件仓库
 
 ## 验证
 
-`node test/manifest.mjs` 检查推荐列表、源身份、版本、更新地址及全部脚本语法，`node test/kuaikan.mjs` 验证快看受限解析器、权限和CDN校验。应用仓库的 `test/remote_source_fixture_test.dart`、`test/new_manga_sources_test.dart`、`test/kuaikan_source_test.dart`、`test/batch_dom_sources_test.dart` 与 `test/batch_migrated_sources_test.dart` 使用真实 QuickJS 宿主验证同步夹具、异常路径、封面与正文缓存和离线解码；在线可用性须另行验证，不能用静态测试替代。
+`node test/manifest.mjs` 检查9项推荐列表、源身份、版本、更新地址、全部剩余脚本语法及已移除源不得重新发布。应用仓库的 `test/remote_source_fixture_test.dart`、`test/new_manga_sources_test.dart`、`test/batch_dom_sources_test.dart` 与 `test/batch_migrated_sources_test.dart` 使用真实 QuickJS 宿主验证同步夹具、异常路径、封面与正文缓存和离线解码；`test/favorite_removed_source_test.dart` 验证移除源后的本地下载恢复。在线可用性须另行验证，不能用静态测试替代。

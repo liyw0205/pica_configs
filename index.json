@@ -6,34 +6,10 @@
         "version": "1.0.5"
     },
     {
-        "name": "再漫画",
-        "fileName": "zaimanhua.js",
-        "key": "zaimanhua",
-        "version": "1.0.0"
-    },
-    {
         "name": "包子漫画",
         "fileName": "baozi.js",
         "key": "baozi",
         "version": "1.0.2"
-    },
-    {
-        "name": "漫客栈",
-        "fileName": "mkzhan.js",
-        "key": "mkzhan",
-        "version": "1.0.0"
-    },
-    {
-        "name": "咚漫",
-        "fileName": "dongman.js",
-        "key": "dongman",
-        "version": "1.0.0"
-    },
-    {
-        "name": "新人漫画",
-        "fileName": "xinmanhua.js",
-        "key": "xinmanhua",
-        "version": "1.0.0"
     },
     {
         "name": "图库漫画",
@@ -42,21 +18,9 @@
         "version": "1.0.0"
     },
     {
-        "name": "笔趣漫画",
-        "fileName": "biqumh.js",
-        "key": "biqumh",
-        "version": "1.0.0"
-    },
-    {
         "name": "漫画搬运",
         "fileName": "antbyw.js",
         "key": "antbyw",
-        "version": "1.0.0"
-    },
-    {
-        "name": "快看漫画",
-        "fileName": "kuaikan.js",
-        "key": "kuaikan",
         "version": "1.0.0"
     },
     {
