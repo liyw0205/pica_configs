@@ -1,5 +1,5 @@
 import assert from "node:assert/strict"
-import {readFileSync, readdirSync} from "node:fs"
+import {existsSync, readFileSync, readdirSync} from "node:fs"
 import {Script} from "node:vm"
 
 const root = new URL("../", import.meta.url)
@@ -26,6 +26,9 @@ for (const file of readdirSync(root).filter(f => f.endsWith(".js"))) {
 assert(!keys.has("ikmmh"), "Region-blocked source must not be recommended")
 assert(!keys.has("copy_manga"), "Expired API source must not be recommended")
 assert(!keys.has("kaobei"), "CDN-blocked candidate must not be recommended")
+for (const file of ["copy_manga.js", "kaobei.js"]) {
+    assert(!existsSync(new URL(file, root)), "Removed source must not be published: " + file)
+}
 for (const key of ["baozi", "Komiic", "zaimanhua", "mkzhan", "dongman", "xinmanhua"]) {
     assert(keys.has(key), "Missing recommended source: " + key)
 }

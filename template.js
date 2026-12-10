@@ -106,7 +106,7 @@ class NewComicSource extends ComicSource {  // 首行必须为class...
             */
         },
 
-        registerWebsite: "https://www.copymanga.site/web/login/loginByAccount"
+        registerWebsite: "https://example.com/register"
     }
 
     /// 探索页面
