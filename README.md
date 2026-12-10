@@ -15,6 +15,9 @@ Pica Comic 的配置文件仓库
 | 漫客栈 | 1.0.0 | [mkzhan.js](https://raw.githubusercontent.com/liyw0205/pica_configs/master/mkzhan.js) |
 | 咚漫 | 1.0.0 | [dongman.js](https://raw.githubusercontent.com/liyw0205/pica_configs/master/dongman.js) |
 | 新人漫画 | 1.0.0 | [xinmanhua.js](https://raw.githubusercontent.com/liyw0205/pica_configs/master/xinmanhua.js) |
+| 图库漫画 | 1.0.0 | [tuku.js](https://raw.githubusercontent.com/liyw0205/pica_configs/master/tuku.js) |
+| 笔趣漫画 | 1.0.0 | [biqumh.js](https://raw.githubusercontent.com/liyw0205/pica_configs/master/biqumh.js) |
+| 漫画搬运 | 1.0.0 | [antbyw.js](https://raw.githubusercontent.com/liyw0205/pica_configs/master/antbyw.js) |
 | Komiic | 1.0.5 | [komiic.js](https://raw.githubusercontent.com/liyw0205/pica_configs/master/komiic.js) |
 
 ## 2026-12-10 源更新
@@ -23,6 +26,10 @@ Pica Comic 的配置文件仓库
 - 按用户要求移除拷贝漫画：删除旧 `copy_manga.js` 和独立候选 `kaobei.js`，均不提供安装或更新。旧 API 入口失效，候选图片 CDN 受限，不再继续适配或推荐。
 - 再漫画、漫客栈、咚漫、新人漫画支持搜索、探索、目录及公开可读章节。付费、视频或访问受限章节不会绕过限制。
 - 新人漫画仅处理已验证的80字节 JPEG 封装头，未知格式明确报错。
+- 新增图库漫画、笔趣漫画、漫画搬运，支持探索、分页搜索、完整目录、公开阅读和封面请求。
+- 图库直接解析完整原始目录，优先读取带签名的懒加载图片并核对页数；不追随“下一话”。站点搜索为宽泛匹配，不根据页面固定的10000结果提示推算总页数。
+- 笔趣使用带搜索 Referer 的官方分页接口，按作品地址合并重复条目；目录保留真实章节ID，核对阅读页章节身份、连续图片索引和总图数。
+- 漫画搬运保留目录分组并按组从旧到新排列，仅读取图片JSON；同章分页校验作品、章节、当前页及总图数，中途失败不会返回半章。
 - 爱看漫当前访问被地区策略拒绝，已撤出推荐列表；仅保留爱看漫旧脚本，不删除已安装源数据。
 - 漫画狗、SF漫画、看漫画尚未通过完整阅读实测，不加入推荐。
 
@@ -30,4 +37,4 @@ Pica Comic 的配置文件仓库
 
 ## 验证
 
-`node test/manifest.mjs` 检查推荐列表、源身份、版本、更新地址及全部脚本语法。应用仓库的 `test/remote_source_fixture_test.dart` 使用真实 QuickJS 宿主验证同步夹具及异常路径；在线可用性须另行验证，不能用静态测试替代。
+`node test/manifest.mjs` 检查推荐列表、源身份、版本、更新地址及全部脚本语法。应用仓库的 `test/remote_source_fixture_test.dart` 与 `test/new_manga_sources_test.dart` 使用真实 QuickJS 宿主验证同步夹具、异常路径、封面与正文缓存和离线解码；在线可用性须另行验证，不能用静态测试替代。
