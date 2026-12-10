@@ -19,7 +19,18 @@ Pica Comic 的配置文件仓库
 | 笔趣漫画 | 1.0.0 | [biqumh.js](https://raw.githubusercontent.com/liyw0205/pica_configs/master/biqumh.js) |
 | 漫画搬运 | 1.0.0 | [antbyw.js](https://raw.githubusercontent.com/liyw0205/pica_configs/master/antbyw.js) |
 | 快看漫画 | 1.0.0 | [kuaikan.js](https://raw.githubusercontent.com/liyw0205/pica_configs/master/kuaikan.js) |
+| 开心看漫画 | 1.0.0 | [kxmanhua.js](https://raw.githubusercontent.com/liyw0205/pica_configs/master/kxmanhua.js) |
+| 大人漫画 | 1.0.0 | [drmh.js](https://raw.githubusercontent.com/liyw0205/pica_configs/master/drmh.js) |
+| 肉肉漫画 | 1.0.0 | [rourou.js](https://raw.githubusercontent.com/liyw0205/pica_configs/master/rourou.js) |
 | Komiic | 1.0.5 | [komiic.js](https://raw.githubusercontent.com/liyw0205/pica_configs/master/komiic.js) |
+
+## 2026-12-11 批量源更新
+
+- 新增开心看、大人漫画、肉肉漫画，推荐列表增至13项；三源独立保存作品和章节ID，支持首页、分页搜索、完整静态目录及公开阅读。
+- 修正旧书源的路径及选择器：开心看目录倒序转正序，大人漫画使用真实的20字母章节ID并保留完整标题，肉肉漫画保留原始图片顺序及站点重复的画面引用。
+- 阅读核对作品、章节和页面标题，限定站点链接与已验证的图片CDN，不执行站点脚本，不追随下一章。三站静态图片列表没有独立的总图数字段，完整响应及全部容器节点已验证，但不能凭空检测站点自己漏发的尾图。
+- 漫小肆候选 `manxiaosi.js` 已实现并有宿主测试，但封面与首图持续超时，暂不加入推荐列表。后续以完整图片复验为前提，不把首页200当作通过。
+- 永远阅读仍需核对正常图片API；快快连接拒绝，其他候选的超时、重置或占位图暂缓，不认定为永久停站，不改代理或猜测新域名。
 
 ## 2026-12-10 源更新
 
@@ -40,4 +51,4 @@ Pica Comic 的配置文件仓库
 
 ## 验证
 
-`node test/manifest.mjs` 检查推荐列表、源身份、版本、更新地址及全部脚本语法，`node test/kuaikan.mjs` 验证快看受限解析器、权限和CDN校验。应用仓库的 `test/remote_source_fixture_test.dart`、`test/new_manga_sources_test.dart` 与 `test/kuaikan_source_test.dart` 使用真实 QuickJS 宿主验证同步夹具、异常路径、封面与正文缓存和离线解码；在线可用性须另行验证，不能用静态测试替代。
+`node test/manifest.mjs` 检查推荐列表、源身份、版本、更新地址及全部脚本语法，`node test/kuaikan.mjs` 验证快看受限解析器、权限和CDN校验。应用仓库的 `test/remote_source_fixture_test.dart`、`test/new_manga_sources_test.dart`、`test/kuaikan_source_test.dart` 与 `test/batch_dom_sources_test.dart` 使用真实 QuickJS 宿主验证同步夹具、异常路径、封面与正文缓存和离线解码；在线可用性须另行验证，不能用静态测试替代。

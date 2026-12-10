@@ -58,5 +58,23 @@
         "fileName": "kuaikan.js",
         "key": "kuaikan",
         "version": "1.0.0"
+    },
+    {
+        "name": "开心看漫画",
+        "fileName": "kxmanhua.js",
+        "key": "kxmanhua",
+        "version": "1.0.0"
+    },
+    {
+        "name": "大人漫画",
+        "fileName": "drmh.js",
+        "key": "drmh",
+        "version": "1.0.0"
+    },
+    {
+        "name": "肉肉漫画",
+        "fileName": "rourou.js",
+        "key": "rourou",
+        "version": "1.0.0"
     }
 ]

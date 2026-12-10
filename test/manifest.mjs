@@ -26,11 +26,12 @@ for (const file of readdirSync(root).filter(f => f.endsWith(".js"))) {
 assert(!keys.has("ikmmh"), "Region-blocked source must not be recommended")
 assert(!keys.has("copy_manga"), "Expired API source must not be recommended")
 assert(!keys.has("kaobei"), "CDN-blocked candidate must not be recommended")
+assert(!keys.has("manxiaosi"), "Unstable image candidate must not be recommended")
 for (const file of ["copy_manga.js", "kaobei.js"]) {
     assert(!existsSync(new URL(file, root)), "Removed source must not be published: " + file)
 }
-for (const key of ["baozi", "Komiic", "zaimanhua", "mkzhan", "dongman", "xinmanhua", "tuku", "biqumh", "antbyw", "kuaikan"]) {
+for (const key of ["baozi", "Komiic", "zaimanhua", "mkzhan", "dongman", "xinmanhua", "tuku", "biqumh", "antbyw", "kuaikan", "kxmanhua", "drmh", "rourou"]) {
     assert(keys.has(key), "Missing recommended source: " + key)
 }
-assert.equal(keys.size, 10)
-console.log("10 recommended sources: metadata, unique identities and JS syntax OK")
+assert.equal(keys.size, 13)
+console.log("13 recommended sources: metadata, unique identities and JS syntax OK")
