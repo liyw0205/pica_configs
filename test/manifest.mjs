@@ -29,8 +29,8 @@ assert(!keys.has("kaobei"), "CDN-blocked candidate must not be recommended")
 for (const file of ["copy_manga.js", "kaobei.js"]) {
     assert(!existsSync(new URL(file, root)), "Removed source must not be published: " + file)
 }
-for (const key of ["baozi", "Komiic", "zaimanhua", "mkzhan", "dongman", "xinmanhua", "tuku", "biqumh", "antbyw"]) {
+for (const key of ["baozi", "Komiic", "zaimanhua", "mkzhan", "dongman", "xinmanhua", "tuku", "biqumh", "antbyw", "kuaikan"]) {
     assert(keys.has(key), "Missing recommended source: " + key)
 }
-assert.equal(keys.size, 9)
-console.log("9 recommended sources: metadata, unique identities and JS syntax OK")
+assert.equal(keys.size, 10)
+console.log("10 recommended sources: metadata, unique identities and JS syntax OK")
